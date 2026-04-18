@@ -87,6 +87,10 @@ class CidadeController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $cidade = Cidade::findOrFail($id);
+    $cidade->delete();
+
+    return redirect()->route('cidades.index');
+    
     }
 }

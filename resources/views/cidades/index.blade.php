@@ -19,6 +19,15 @@
             <td>{{ $cidade->estado }}</td>
             <td>
     <a href="{{ route('cidades.edit', $cidade->id) }}" class="btn btn-warning">Editar</a>
+        <form action="{{ route('cidades.destroy', $cidade->id) }}" method="POST" style="display:inline;">
+    @csrf
+    @method('DELETE')
+
+    <button class="btn btn-danger btn-sm"
+        onclick="return confirm('Tem certeza que deseja excluir?')">
+        Excluir
+    </button>
+</form>
 </td>
         </tr>
         @endforeach
